@@ -1,0 +1,7 @@
+kiteconnect
+python-dotenv
+fastapi
+uvicorn
+pandas
+tzdata
+pytest

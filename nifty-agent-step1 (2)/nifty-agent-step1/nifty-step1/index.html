@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NIFTY PRO · Dashboard</title>
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <script src="/assets/chart.js" defer></script>
+  <script src="/assets/dashboard.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">N</span><strong>NIFTY PRO</strong></a>
+    <nav aria-label="Dashboard sections">
+      <a class="active" href="#dashboard" aria-current="true"><i>⌂</i> Dashboard</a>
+      <a href="#charts"><i>▥</i> Live Charts</a>
+      <a href="#scanner"><i>◎</i> Futures Signals</a>
+      <a href="#chain"><i>▤</i> Option Chain</a>
+    </nav>
+    <div class="mode"><span class="dot neutral"></span><div><span>Trading mode</span><strong>Read-only</strong><small>Zerodha Kite Connect</small></div></div>
+  </aside>
+  <main id="dashboard">
+    <header class="topbar">
+      <div class="page-brand"><span class="brand-chart" aria-hidden="true"><i></i><i></i><i></i></span><div><h1>NIFTY PRO</h1><p>Market dashboard &amp; paper signals</p></div></div>
+      <div class="top-actions"><div class="connection-provider"><span aria-hidden="true">↯</span><div><strong>Zerodha Kite Connect</strong><small>Read-only connection</small></div></div>
+      <span id="status" class="pill neutral" role="status"><span class="dot"></span><span id="status-label">Checking Kite</span></span>
+      <button class="theme-button" id="theme" type="button" aria-label="Switch to dark theme" title="Switch theme">☼</button></div>
+    </header>
+    <div class="workspace">
+      <div class="controls">
+        <label>Index<select id="market"><option>NIFTY</option><option>BANKNIFTY</option><option>SENSEX</option></select></label>
+        <label id="futures-expiry-control">Futures expiry<select id="expiry" disabled><option value="">Nearest available</option></select></label>
+        <label id="option-expiry-control" hidden>Option expiry<select id="option-expiry" disabled><option value="">Nearest available</option></select></label>
+        <label class="toggle"><input id="block-expiry-day" type="checkbox"> Block expiry-day option signals</label>
+        <button class="refresh" id="refresh" type="button">↻ Refresh</button>
+        <span class="updated" id="updated"></span>
+      </div>
+      <p id="reason" class="inline-error" role="alert"></p>
+      <section class="metrics" id="market-summary" aria-label="Index quote">
+        <article class="panel metric"><span class="metric-icon up" aria-hidden="true">↗</span><div><span id="spot-label">NIFTY 50</span><strong id="spot">—</strong></div><span id="spot-change" class="pill neutral"></span></article>
+      </section>
+      <div class="board" id="market-board">
+          <section class="panel chart-panel" id="charts" aria-labelledby="chart-title">
+            <div class="panel-head"><h2 id="chart-title"><span aria-hidden="true">▥</span> <span id="chart-name">NIFTY Futures</span></h2><span class="pill neutral" id="chart-source">5 min</span></div>
+            <div class="chart-legend"><span><i class="line ema9"></i> EMA 9 <b id="ema9-value">—</b></span><span><i class="line ema21"></i> EMA 21 <b id="ema21-value">—</b></span><span><i class="line vwap"></i> VWAP <b id="vwap-value">—</b></span></div>
+            <div class="chart-frame"><canvas id="market-chart" role="img" aria-label="Futures candlestick chart"></canvas><p id="chart-empty" class="chart-empty">Waiting for closed candles</p></div>
+            <div class="chart-stats"><div><span>RSI 14</span><strong id="rsi-value">—</strong></div><div><span>ADX 14</span><strong id="adx-value">—</strong></div><div><span>Relative volume</span><strong id="volume-value">—</strong></div></div>
+          </section>
+          <section class="panel scanner-panel" id="scanner" aria-labelledby="scanner-title">
+            <div class="panel-head"><h2 id="scanner-title"><span aria-hidden="true">◎</span> Futures Signals</h2><span class="pill neutral" id="signal-score">Score pending</span></div>
+            <dl class="futures-summary" aria-label="Selected futures contract">
+              <div><dt>Contract</dt><dd id="signal-contract">—</dd></div>
+              <div><dt>LTP (₹)</dt><dd id="signal-ltp">—</dd></div>
+              <div><dt>Volume</dt><dd id="signal-volume">—</dd></div>
+            </dl>
+            <div id="signal-summary" class="signal-summary" role="status"><strong>WAIT</strong><small>Waiting for market data</small></div>
+            <ul class="rule-summary" id="scanner-rules" aria-label="Indicator contributions"></ul>
+          </section>
+      </div>
+      <section class="panel chain" id="chain" aria-labelledby="chain-title" hidden>
+        <div class="panel-head"><h1 id="chain-title">Option Chain</h1></div>
+        <div class="table-wrap"><table aria-label="Option strikes near spot"><thead><tr><th scope="col">Strike</th><th scope="col">LTP (₹)</th><th scope="col">Volume</th><th scope="col">Signal</th></tr></thead><tbody id="option-rows"></tbody></table></div>
+        <p class="muted" id="option-reason"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
