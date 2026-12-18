@@ -1,0 +1,3 @@
+id,email,name,kind,message,due
+demo-001,alex@example.com,Alex,reminder,Your appointment is tomorrow at 10 AM.,2020-01-01T09:00:00+00:00
+demo-002,jo@example.com,Jo,newsletter,Our new monthly guide is available.,2020-01-01T09:00:00+00:00
