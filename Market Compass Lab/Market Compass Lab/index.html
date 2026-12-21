@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Compass Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-overview" viewBox="0 0 24 24"><path d="M3 12l9-8 9 8v9h-6v-6H9v6H3z"/></symbol>
+    <symbol id="i-chain" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 5v14M15 5v14"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 19h18M4 15l5-5 4 3 7-9M15 4h5v5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M6 3h13v18H6zM9 8h7M9 12h7M9 16h5"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v7L4 20h16l-6-10V3M7 15h10"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+  </svg>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brandmark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 36 20 20 37 4 20z"/><path d="m13 25 7-15 7 15-7-4z"/></svg></div>
+        <div><strong>Market Compass</strong><small>RESEARCH LAB</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav aria-label="Workspace">
+        <button class="nav active" data-page="overview"><svg><use href="#i-overview"/></svg>Overview</button>
+        <button class="nav" data-page="trend"><svg><use href="#i-trend"/></svg>Market trend</button>
+        <button class="nav" data-page="options"><svg><use href="#i-chain"/></svg>Option chain</button>
+        <button class="nav" data-page="backtest"><svg><use href="#i-flask"/></svg>Backtest</button>
+        <button class="nav" data-page="journal"><svg><use href="#i-book"/></svg>Signal journal</button>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span> Local research workspace</div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div><div class="eyebrow">RESEARCH WORKSPACE</div><h1 id="pageTitle">Market overview</h1></div>
+        <button class="button secondary" id="openData"><svg><use href="#i-upload"/></svg> Data sources</button>
+      </header>
+      <div class="controls">
+        <label>Index<select id="symbol"><option>NIFTY</option><option>BANKNIFTY</option><option>SENSEX</option></select></label>
+        <label>Timeframe<select id="frame"><option value="1m">1 minute</option><option value="5m" selected>5 minutes</option><option value="15m">15 minutes</option><option value="1h">1 hour</option></select></label>
+        <label>Source<select id="source"><option value="demo">Sample data</option><option value="local" disabled>Local CSV</option></select></label>
+        <span class="source-pill" id="sourcePill"><i></i> Simulated data</span>
+      </div>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <section id="overview" class="page">
+        <div class="metrics">
+          <article class="metric"><span>Last close</span><strong id="lastPrice">—</strong><small id="lastTime">Waiting for data</small></article>
+          <article class="metric"><span>Selected trend</span><strong id="direction">—</strong><small>Based on completed candles</small></article>
+          <article class="metric"><span>Overall bullish score</span><strong id="average">—</strong><small>Equal average across 4 timeframes</small></article>
+        </div>
+        <article class="panel chart-panel">
+          <div class="panel-head"><div><div class="eyebrow">PRICE ACTION</div><h2 id="chartTitle">NIFTY candles</h2></div>
+            <div class="legend"><span><i class="line fast"></i> EMA 9</span><span><i class="line slow"></i> EMA 20</span></div></div>
+          <div class="chart-wrap"><canvas id="chart" aria-label="Candlestick chart"></canvas></div>
+          <div class="chart-caption" id="chartCaption">Move over the chart for candle details.</div>
+        </article>
+        <div class="section-title"><div><div class="eyebrow">MULTI TIMEFRAME</div><h2>Trend snapshot</h2></div>
+          <button class="button secondary" id="saveSignal">Save to journal</button></div>
+        <div class="frame-grid" id="frameCards"></div>
+      </section>
+      <section id="trend" class="page" hidden>
+        <article class="panel"><div class="eyebrow">RULE BREAKDOWN</div><h2>Market trend</h2>
+          <p class="muted">Each rule contributes points to the bullish or bearish score. Scores measure rule agreement.</p>
+          <div id="trendCards" class="frame-grid"></div>
+          <h3 id="ruleTitle">Selected timeframe rules</h3>
+          <div class="table-scroll"><table><thead><tr><th>Indicator</th><th>Weight</th><th>Bullish</th><th>Bearish</th></tr></thead><tbody id="ruleRows"></tbody></table></div>
+        </article>
+      </section>
+      <section id="options" class="page" hidden>
+        <article class="panel"><div class="eyebrow">NEAREST STRIKES</div><h2>Option chain</h2>
+          <p class="muted" id="chainInfo">Loading option snapshot.</p>
+          <div class="table-scroll"><table><thead><tr><th>Strike</th><th>Side</th><th>Last price</th><th>Bid</th><th>Ask</th><th>Volume</th><th>Open interest</th></tr></thead><tbody id="chainRows"></tbody></table></div>
+        </article>
+      </section>
+      <section id="backtest" class="page" hidden>
+        <article class="panel"><div class="section-title"><div><div class="eyebrow">HISTORICAL REPLAY</div><h2>Five minute backtest</h2></div>
+          <button class="button primary" id="runBacktest">Run backtest</button></div>
+          <p class="muted">Uses completed five minute candles, next candle open, a 1 ATR stop and a 2R target. Results are in index points.</p>
+          <div id="backtestMetrics" class="metrics compact"></div>
+          <div class="table-scroll"><table><thead><tr><th>Entry time</th><th>Direction</th><th>Entry</th><th>Exit</th><th>Reason</th><th>Points</th></tr></thead><tbody id="tradeRows"></tbody></table></div>
+        </article>
+      </section>
+      <section id="journal" class="page" hidden>
+        <article class="panel"><div class="eyebrow">LOCAL RECORDS</div><h2>Signal journal</h2>
+          <p class="muted">Save a snapshot from Overview to record its score here.</p>
+          <div class="table-scroll"><table><thead><tr><th>Candle time</th><th>Index</th><th>Frame</th><th>Source</th><th>Direction</th><th>Bull</th><th>Bear</th><th>Close</th></tr></thead><tbody id="journalRows"></tbody></table></div>
+        </article>
+      </section>
+      <footer>Market Compass Lab · Research workspace · All times IST</footer>
+    </main>
+  </div>
+  <dialog id="dataDialog">
+    <div class="dialog-head"><div><div class="eyebrow">LOCAL FILES</div><h2>Data sources</h2></div><button class="close" id="closeData" aria-label="Close">×</button></div>
+    <p class="muted">Sample data is simulated. Import your own CSV to explore local market snapshots.</p>
+    <div class="import-box"><strong>Market candles</strong><p>One minute OHLCV data. Importing replaces the current local candle file.</p>
+      <input type="file" id="marketFile" accept=".csv,text/csv"><button class="button primary" id="importMarket">Import candles</button></div>
+    <div class="import-box"><strong>Option snapshots</strong><p>Optional option chain CSV. Importing replaces the current local option file.</p>
+      <input type="file" id="optionsFile" accept=".csv,text/csv"><button class="button secondary" id="importOptions">Import options</button></div>
+    <p class="muted">Column formats and examples are in the project README and data folder.</p>
+    <div id="importMessage" role="status"></div>
+  </dialog>
+</body>
+</html>
